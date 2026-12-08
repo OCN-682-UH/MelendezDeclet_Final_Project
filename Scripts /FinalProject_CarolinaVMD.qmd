@@ -1,0 +1,75 @@
+---
+title: "Spatial and Temporal Variability in Seawater Chemistry Across Coral Reef Sites in La Parguera, Puerto Rico"
+subtitle: "OCN 682 Final Project"
+format:
+  html:
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    code-summary: "Show the code"
+author: "Carolina V. Meléndez Declet"
+---
+
+::: {.panel-tabset}
+
+## Introduction
+
+### Background 
+
+Coral reef restoration efforts are ongoing in La Parguera, Puerto Rico, and monitoring seawater chemistry helps us better understand the environmental conditions at these reef sites. Four reef sites: Atravesado, San Cristobal, El Palo, and Laurel, are monitored by the Institute for Socio-Ecological Research (ISER) Caribe as part of their coral reef restoration projects. An additional site, Collado, was included in this project because it was already being monitored as part of a separate research study focused *Ulva* spp. blooms.
+
+![Field collection of seawater sampling conducted at coral reef monitroing sites in La Parguera, Puerto Rico. Photo taken on December 17, 2025 by Alejandra Aguilar Giraldo.](IMG_6212.jpg)
+
+### Data Collection 
+
+Water quality monitoring was conducted throughout 2025 at five coral reef sites in La Parguera, Puerto Rico: Collado, Atravesado, San Cristobal, El Palo, and Laurel. 
+
+During each sampling event, water quality parameters (seawater temperature, salinity, dissolved oxygen, and pH) of each site was measured using a handheld multiparameter sonde (OTT Hydrolab HL4). The instrument was calibrated monthly to make sure measurements were accurate within ±0.25 mS/cm for conductivity and ±1.5% for dissolved oxygen. Seawater samples for dissolved inorganic carbon (DIC) and total alkalinity (TA) were collected at approximately 0.5 m depth using a Van Dorn water sampler. The samples were then poisoned with mercury (II) chloride and stored at room temperature until time of analysis. DIC was measured on an Apollo Scitech AS-C5 Dissolved Inorganic Carbon Analyzer and TA was measured using an Apollo Scitech AS-ALK3 Alkalinity Unit.
+
+The dataset used in this research project was created and updated by Catherine Hernández (University of Puerto Rico at Mayagüez).
+
+### Research Objective 
+The purpose of this project is to explore spatial and temporal variability in seawater chemistry across these five reef sites throughout 2025. 
+
+## Mapping 
+
+This section provides the code used to create a satellite map of La Parguera, Puerto Rico, showing the five sampling sites. A smaller map of Puerto Rico was also created to show the location of the study area. 
+
+### Load Libraries 
+```{r}
+#| code-fold: true
+#| message: true
+
+library(tidyverse)
+library(here)
+library(sf)
+library(tidyterra)
+library(maptiles)
+library(ggspatial)
+library(patchwork)
+```
+
+### Load Data 
+```{r}
+#| code-fold: true
+#| message: true
+
+UlvaFieldData <- read_csv(here("Data","Base de datos_cphr.csv"),
+                          locale = locale(encoding = "Latin1")) |> # Ask Mica about this 
+  mutate(DateTime = mdy_hm(paste(Date, Time)),
+         Date_Fixed = mdy(Date)) |> 
+  filter(Site_ID == "Collado" |
+           Site_ID == "Atravesado" |
+           Site_ID == "San Cristobal" |
+           Site_ID == "El Palo" |
+           Site_ID == "Laurel") |>  # This dataset had other reef sites that I will be not be using, so I filted the ones I need 
+  filter(Date_Fixed >= as.Date("2025-01-01") & 
+           Date_Fixed < as.Date("2025-12-31"))
+```
+
+
+## Seawater Chemistry Time Series 
+
+## Summary Statistics 
