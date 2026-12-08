@@ -1,0 +1,14 @@
+Variable Name,Description,Units 
+Date,Date of sample collection,
+Time,Time of sample collection,
+Sample_ID,Seawater sample identification number ,
+Site_ID,Name of the sampling/reef site,
+Latitude,Latitude of sampling/reef site,Decimal Degrees
+Longitude,Longitude of sampling/reef site,Decimal Degrees
+Salinity,Field salinity of seawater sample ,PSU
+Temperature_Field,Field temperature of seawater sample ,C
+DO,Field dissolved oxygen concentration of sewater sample ,mg/L
+Field_pH,Field pH of seawater sample ,
+Total_Alkalinity_uM,Total alkalinity of sewater sample ,µM
+DIC (µmol),Dissolved inorganic carbon of sewater sample ,µM
+Lab_Temperature,Laboartory tempertaure of sewater sample ,C

@@ -201,7 +201,7 @@ The following object is masked from 'package:stats':
 <div class="cell">
 <details class="code-fold">
 <summary>Show Carolina’s amazing work</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>UlvaFieldData <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"Data"</span>,<span class="st">"Base de datos_cphr.csv"</span>),</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>UlvaFieldData <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"Data"</span>, <span class="st">"Raw"</span>, <span class="st">"Base de datos_cphr.csv"</span>),</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>                          <span class="at">locale =</span> <span class="fu">locale</span>(<span class="at">encoding =</span> <span class="st">"Latin1"</span>)) <span class="sc">|&gt;</span> <span class="co"># Ask Mica about this </span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">DateTime =</span> <span class="fu">mdy_hm</span>(<span class="fu">paste</span>(Date, Time)),</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">Date_Fixed =</span> <span class="fu">mdy</span>(Date)) <span class="sc">|&gt;</span> </span>
@@ -249,7 +249,16 @@ Caused by warning:
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"Esri.Wayback2025"</span>,</span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">url =</span> <span class="st">"https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/25285/{z}/{y}/{x}.jpg"</span>,</span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a> <span class="at">citation =</span> <span class="st">"Esri World Imagery Wayback (2025-05-29)"</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Sources: </span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="do">## This is where I got the link! </span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.arcgis.com/home/item.html?id=43de8c81a70545798e34d8d4579010d0#overview</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Other Sources </span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/mapping/use-world-imagery-wayback</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="co"># https://cran.r-project.org/web/packages/maptiles/refman/maptiles.html</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="co"># https://github.com/Esri/wayback-core</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -388,15 +397,18 @@ Caused by warning:
 <summary>Show Carolina’s amazing work</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># PR te amooooo &lt;3 </span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="do">## Fixing Map of Puerto Rico even more </span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>PRMap_inset <span class="ot">&lt;-</span> PRMap <span class="sc">+</span></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span> <span class="co"># removes all axis from the plot </span></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"transparent"</span>, <span class="at">color =</span> <span class="cn">NA</span>),</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"transparent"</span>, <span class="at">color =</span> <span class="cn">NA</span>),</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.border =</span> <span class="fu">element_rect</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">linewidth =</span> <span class="dv">1</span>))</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>PRMap_inset</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Source: </span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># https://stackoverflow.com/questions/68260283/how-to-draw-rectangle-around-map-area-in-r</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="do">## Fixing Map of Puerto Rico even more </span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>PRMap_inset <span class="ot">&lt;-</span> PRMap <span class="sc">+</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span> <span class="co"># removes all axis from the plot </span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"transparent"</span>, <span class="at">color =</span> <span class="cn">NA</span>),</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"transparent"</span>, <span class="at">color =</span> <span class="cn">NA</span>),</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.border =</span> <span class="fu">element_rect</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">linewidth =</span> <span class="dv">1</span>))</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>PRMap_inset</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -601,131 +613,141 @@ Figure&nbsp;1: Satellite map of the five coral reef monitoring sites in La Pargu
 </details>
 </div>
 </section>
-<section id="plot-writing-function" class="level3" data-number="0.15">
-<h3 data-number="0.15" class="anchored" data-anchor-id="plot-writing-function"><span class="header-section-number">0.15</span> Plot: Writing Function</h3>
+<section id="create-a-csv-with-processed-data" class="level3" data-number="0.15">
+<h3 data-number="0.15" class="anchored" data-anchor-id="create-a-csv-with-processed-data"><span class="header-section-number">0.15</span> Create a CSV with Processed Data</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Show Carolina’s amazing work</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Highlighting Sargassum in Collado </span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>sargassum_periods <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">xmin =</span> <span class="fu">as.Date</span>(<span class="st">"2025-10-01"</span>),</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">xmax =</span> <span class="fu">as.Date</span>(<span class="st">"2025-12-31"</span>),</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>,</span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">ymax =</span> <span class="cn">Inf</span>, </span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">"#969696"</span>)</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Write Function</span></span>
-<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>WaterQualityPlot<span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">data =</span> UlvaFieldData, x, y) {</span>
-<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>  pal <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Atravesado"</span> <span class="ot">=</span> <span class="st">"#9E0142"</span>, <span class="st">"El Palo"</span> <span class="ot">=</span> <span class="st">"#C51B7D"</span>, <span class="st">"Laurel"</span> <span class="ot">=</span> <span class="st">"#DE77AE"</span>, <span class="st">"San Cristobal"</span> <span class="ot">=</span> <span class="st">"#F1B6DA"</span>, <span class="st">"Collado"</span> <span class="ot">=</span> <span class="st">"#4d9221"</span>)</span>
-<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(UlvaFieldData, <span class="fu">aes</span>(<span class="at">x =</span> {{x}}, <span class="at">y =</span> {{y}},<span class="at">color =</span> Site_ID, <span class="at">group=</span> Site_ID)) <span class="sc">+</span></span>
-<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_date</span>(</span>
-<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">limits =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2025-1-01"</span>, <span class="st">"2025-12-31"</span>)),</span>
-<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_breaks =</span> <span class="st">"1 month"</span>,   </span>
-<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_labels =</span> <span class="st">"%b"</span>          <span class="co"># Formats label (e.g., "Jan")</span></span>
-<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span> </span>
-<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rect</span>(<span class="at">data =</span> sargassum_periods, <span class="fu">aes</span>(<span class="at">xmin =</span> xmin, <span class="at">xmax =</span> xmax, </span>
-<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">ymin =</span> ymin, <span class="at">ymax =</span> ymax), </span>
-<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">fill =</span> <span class="st">"#969696"</span>, </span>
-<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">alpha =</span> <span class="fl">0.3</span>, </span>
-<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">inherit.aes =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
-<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
-<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="st">"Site"</span>, <span class="at">values =</span> pal) <span class="sc">+</span></span>
-<span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1"></a>      <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="fl">12.5</span>)</span>
-<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a>  <span class="co"># limits = c(min({{x}}), max({{x}})), </span></span>
-<span id="cb30-33"><a href="#cb30-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-34"><a href="#cb30-34" aria-hidden="true" tabindex="-1"></a><span class="do">## Sources that helped me create this plot function: </span></span>
-<span id="cb30-35"><a href="#cb30-35" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.geeksforgeeks.org/r-language/using-geomrect-for-time-series-shading-in-r/ (Shading)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  UlvaFieldData,</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">here</span>(<span class="st">"Data"</span>, <span class="st">"Processed"</span>,<span class="st">"UlvaFieldData_Processed.csv"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="plot-writing-function" class="level3" data-number="0.16">
+<h3 data-number="0.16" class="anchored" data-anchor-id="plot-writing-function"><span class="header-section-number">0.16</span> Plot: Writing Function</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Carolina’s amazing work</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Highlighting Sargassum in Collado </span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>sargassum_periods <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">xmin =</span> <span class="fu">as.Date</span>(<span class="st">"2025-10-01"</span>),</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">xmax =</span> <span class="fu">as.Date</span>(<span class="st">"2025-12-31"</span>),</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>,</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">ymax =</span> <span class="cn">Inf</span>, </span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">"#969696"</span>))</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Write Function</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>WaterQualityPlot<span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">data =</span> UlvaFieldData, x, y) {</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>  pal <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Atravesado"</span> <span class="ot">=</span> <span class="st">"#9E0142"</span>, <span class="st">"El Palo"</span> <span class="ot">=</span> <span class="st">"#C51B7D"</span>, <span class="st">"Laurel"</span> <span class="ot">=</span> <span class="st">"#DE77AE"</span>, <span class="st">"San Cristobal"</span> <span class="ot">=</span> <span class="st">"#F1B6DA"</span>, <span class="st">"Collado"</span> <span class="ot">=</span> <span class="st">"#4d9221"</span>)</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(UlvaFieldData, <span class="fu">aes</span>(<span class="at">x =</span> {{x}}, <span class="at">y =</span> {{y}},<span class="at">color =</span> Site_ID, <span class="at">group=</span> Site_ID)) <span class="sc">+</span></span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_date</span>(</span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">limits =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2025-1-01"</span>, <span class="st">"2025-12-31"</span>)),</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_breaks =</span> <span class="st">"1 month"</span>,   </span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_labels =</span> <span class="st">"%b"</span>          <span class="co"># Formats label (e.g., "Jan")</span></span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span> </span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rect</span>(<span class="at">data =</span> sargassum_periods, <span class="fu">aes</span>(<span class="at">xmin =</span> xmin, <span class="at">xmax =</span> xmax, </span>
+<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">ymin =</span> ymin, <span class="at">ymax =</span> ymax), </span>
+<span id="cb31-22"><a href="#cb31-22" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">fill =</span> <span class="st">"#969696"</span>, </span>
+<span id="cb31-23"><a href="#cb31-23" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">alpha =</span> <span class="fl">0.3</span>, </span>
+<span id="cb31-24"><a href="#cb31-24" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">inherit.aes =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
+<span id="cb31-25"><a href="#cb31-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb31-26"><a href="#cb31-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb31-27"><a href="#cb31-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="st">"Site"</span>, <span class="at">values =</span> pal) <span class="sc">+</span></span>
+<span id="cb31-28"><a href="#cb31-28" aria-hidden="true" tabindex="-1"></a>      <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="fl">12.5</span>)</span>
+<span id="cb31-29"><a href="#cb31-29" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb31-30"><a href="#cb31-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-31"><a href="#cb31-31" aria-hidden="true" tabindex="-1"></a>  <span class="co"># limits = c(min({{x}}), max({{x}})), </span></span>
+<span id="cb31-32"><a href="#cb31-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-33"><a href="#cb31-33" aria-hidden="true" tabindex="-1"></a><span class="do">## Sources that helped me create this plot function: </span></span>
+<span id="cb31-34"><a href="#cb31-34" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.geeksforgeeks.org/r-language/using-geomrect-for-time-series-shading-in-r/ (Shading)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Here I created a function that will let me plot different water quality parameters over time without having to rewrite the same code over and over. This is from my Week 8 homework.</p>
 </section>
-<section id="plot-preparing-all-water-quality-parameters" class="level3" data-number="0.16">
-<h3 data-number="0.16" class="anchored" data-anchor-id="plot-preparing-all-water-quality-parameters"><span class="header-section-number">0.16</span> Plot: Preparing all water quality parameters</h3>
+<section id="plot-preparing-all-water-quality-parameters" class="level3" data-number="0.17">
+<h3 data-number="0.17" class="anchored" data-anchor-id="plot-preparing-all-water-quality-parameters"><span class="header-section-number">0.17</span> Plot: Preparing all water quality parameters</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Show Carolina’s amazing work</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Temperature </span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>TempPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> Temperature_Field) <span class="sc">+</span></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">annotate</span>(<span class="st">"text"</span>,</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">as.Date</span>(<span class="st">"2025-11-14"</span>),</span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fl">30.05</span>,</span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Sargassum Present"</span>,</span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">fontface =</span> <span class="st">"bold"</span>, </span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">4.2</span>) <span class="sc">+</span></span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"Temperature (°C)"</span>) <span class="sc">+</span></span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="co"># This removes the x axis legend title and the values </span></span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.x =</span> <span class="fu">element_blank</span>())</span>
-<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>TempPlot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Temperature </span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>TempPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> Temperature_Field) <span class="sc">+</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">annotate</span>(<span class="st">"text"</span>,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">as.Date</span>(<span class="st">"2025-11-14"</span>),</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fl">30.05</span>,</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Sargassum Present"</span>,</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">fontface =</span> <span class="st">"bold"</span>, </span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">4.2</span>) <span class="sc">+</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"Temperature (°C)"</span>) <span class="sc">+</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="co"># This removes the x axis legend title and the values </span></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.x =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>TempPlot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="FinalProject_CarolinaVMD_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="FinalProject_CarolinaVMD_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 <details class="code-fold">
 <summary>Show Carolina’s amazing work</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Source: https://www.youtube.com/watch?v=fzPSBvk2q6A</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Salinity </span></span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>SalPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> Salinity) <span class="sc">+</span></span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"Salinity (PSU)"</span>) <span class="sc">+</span></span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="co"># This removes the x axis legend title and the values </span></span>
-<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.x =</span> <span class="fu">element_blank</span>())</span>
-<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="co"># DO </span></span>
-<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>DOPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> DO_umol_kg) <span class="sc">+</span></span>
-<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"DO (µmol/kg)"</span>) <span class="sc">+</span></span>
-<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="co"># This removes the x axis legend title and the values </span></span>
-<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.x =</span> <span class="fu">element_blank</span>())</span>
-<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>DOPlot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Source: https://www.youtube.com/watch?v=fzPSBvk2q6A</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Salinity </span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>SalPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> Salinity) <span class="sc">+</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"Salinity (PSU)"</span>) <span class="sc">+</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="co"># This removes the x axis legend title and the values </span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.x =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="co"># DO </span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>DOPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> DO_umol_kg) <span class="sc">+</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"DO (µmol/kg)"</span>) <span class="sc">+</span></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="co"># This removes the x axis legend title and the values </span></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.x =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>DOPlot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="FinalProject_CarolinaVMD_files/figure-html/unnamed-chunk-12-2.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="FinalProject_CarolinaVMD_files/figure-html/unnamed-chunk-13-2.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 <details class="code-fold">
 <summary>Show Carolina’s amazing work</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pH</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>pHPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> pH_calculated) <span class="sc">+</span></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"pH"</span>) <span class="sc">+</span></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="co"># This removes the x axis legend title and the values </span></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.x =</span> <span class="fu">element_blank</span>())</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="co"># DIC</span></span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>DICPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> DIC_umol_kg) <span class="sc">+</span></span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"DIC (µmol/kg)"</span>) <span class="sc">+</span></span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="co"># This removes the x axis legend title and the values </span></span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.x =</span> <span class="fu">element_blank</span>())</span>
-<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a><span class="co"># TA </span></span>
-<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>TAPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> TA_umol_kg) <span class="sc">+</span></span>
-<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"TA (µmol/kg)"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pH</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>pHPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> pH_calculated) <span class="sc">+</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"pH"</span>) <span class="sc">+</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="co"># This removes the x axis legend title and the values </span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.x =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="co"># DIC</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>DICPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> DIC_umol_kg) <span class="sc">+</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"DIC (µmol/kg)"</span>) <span class="sc">+</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="co"># This removes the x axis legend title and the values </span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.x =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a><span class="co"># TA </span></span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a>TAPlot <span class="ot">&lt;-</span> <span class="fu">WaterQualityPlot</span>(<span class="at">x =</span> Date_Fixed, <span class="at">y =</span> TA_umol_kg) <span class="sc">+</span></span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"TA (µmol/kg)"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="seawater-chemistry-time-series-figure" class="level3" data-number="0.17">
-<h3 data-number="0.17" class="anchored" data-anchor-id="seawater-chemistry-time-series-figure"><span class="header-section-number">0.17</span> Seawater Chemistry Time Series Figure</h3>
+<section id="seawater-chemistry-time-series-figure" class="level3" data-number="0.18">
+<h3 data-number="0.18" class="anchored" data-anchor-id="seawater-chemistry-time-series-figure"><span class="header-section-number">0.18</span> Seawater Chemistry Time Series Figure</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Show Carolina’s amazing work</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>ChemTimeSeries <span class="ot">&lt;-</span> TempPlot <span class="sc">/</span> SalPlot <span class="sc">/</span> DOPlot <span class="sc">/</span> pHPlot <span class="sc">/</span> DICPlot <span class="sc">/</span> TAPlot <span class="sc">+</span> </span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(<span class="at">tag_levels =</span> <span class="st">'A'</span>) <span class="sc">+</span> <span class="co"># Add the letters to each plot </span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">guides =</span><span class="st">'collect'</span>) <span class="sc">&amp;</span> <span class="co"># Have one legend </span></span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="co"># Move legend to bottom</span></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>ChemTimeSeries</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>ChemTimeSeries <span class="ot">&lt;-</span> TempPlot <span class="sc">/</span> SalPlot <span class="sc">/</span> DOPlot <span class="sc">/</span> pHPlot <span class="sc">/</span> DICPlot <span class="sc">/</span> TAPlot <span class="sc">+</span> </span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(<span class="at">tag_levels =</span> <span class="st">'A'</span>) <span class="sc">+</span> <span class="co"># Add the letters to each plot </span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">guides =</span><span class="st">'collect'</span>) <span class="sc">&amp;</span> <span class="co"># Have one legend </span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="co"># Move legend to bottom</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>ChemTimeSeries</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Removed 1 row containing missing values or values outside the scale range
@@ -737,9 +759,9 @@ Removed 1 row containing missing values or values outside the scale range
 </div>
 <details class="code-fold">
 <summary>Show Carolina’s amazing work</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="fu">here</span>(<span class="st">"Outputs"</span>, <span class="st">"Figure2_ChemTimeSeries.png"</span>),</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">width =</span> <span class="dv">12</span>,</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">height =</span> <span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="fu">here</span>(<span class="st">"Outputs"</span>, <span class="st">"Figure2_ChemTimeSeries.png"</span>),</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">width =</span> <span class="dv">12</span>,</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">height =</span> <span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Removed 1 row containing missing values or values outside the scale range
@@ -766,7 +788,1312 @@ Figure&nbsp;2: Seawater chemistry time series across coral reef sites in La Parg
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<p>To compare seawater chemistry across the five reef sites, I calculated the mean and standard deviation of each water-quality parameter using measurements collected throughout 2025. These summary statistics help identify differences in seawater chemistry between sampling sites.</p>
+<section id="load-libraries-2" class="level3" data-number="0.19">
+<h3 data-number="0.19" class="anchored" data-anchor-id="load-libraries-2"><span class="header-section-number">0.19</span> Load Libraries</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Carolina’s amazing work</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The gt package can be used to create tables.</p>
+</section>
+<section id="summary-stats-full-year-2025" class="level3" data-number="0.20">
+<h3 data-number="0.20" class="anchored" data-anchor-id="summary-stats-full-year-2025"><span class="header-section-number">0.20</span> Summary Stats: Full Year (2025)</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Carolina’s amazing work</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>ChemTable <span class="ot">&lt;-</span> UlvaFieldData <span class="sc">|&gt;</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Site_ID) <span class="sc">|&gt;</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Salinity =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(Salinity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(Salinity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>),</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Temperature =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(Temperature_Field, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(Temperature_Field, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>),</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">DO =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(DO_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(DO_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>),</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">pH =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(pH_calculated, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(pH_calculated, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>),</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">DIC =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(DIC_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(DIC_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>),</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">TA =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(TA_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(TA_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>))</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>ChemTable</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 7
+  Site_ID       Salinity     Temperature  DO             pH          DIC   TA   
+  &lt;chr&gt;         &lt;chr&gt;        &lt;chr&gt;        &lt;chr&gt;          &lt;chr&gt;       &lt;chr&gt; &lt;chr&gt;
+1 Atravesado    35.29 ± 1.16 28.47 ± 0.92 173.48 ± 12.05 8.2 ± 0.11  2010… 2333…
+2 Collado       35.1 ± 1.26  28.71 ± 0.83 173.11 ± 30.18 8.17 ± 0.13 2028… 2338…
+3 El Palo       35.31 ± 1.09 28.49 ± 0.92 172.68 ± 12.17 8.19 ± 0.08 2013… 2332…
+4 Laurel        35.34 ± 1.13 28.39 ± 0.87 184.87 ± 8.38  8.26 ± 0.16 1999… 2369…
+5 San Cristobal 35.4 ± 1.17  28.58 ± 0.84 183.68 ± 11.41 8.24 ± 0.13 2007… 2361…</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show Carolina’s amazing work</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I want to display the mean and SD of each water quality parameter in the same column. We can use "paste()" to combine both values with the plus/minus symbol and "round ()" to keep everything together. Found this source to teach me: https://stackoverflow.com/questions/68030366/how-to-get-mean-standard-deviation-into-a-single-column </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="table-1-full-year-seawater-chemistry-summary-2025" class="level3" data-number="0.21">
+<h3 data-number="0.21" class="anchored" data-anchor-id="table-1-full-year-seawater-chemistry-summary-2025"><span class="header-section-number">0.21</span> Table 1: Full Year Seawater Chemistry Summary (2025)</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Carolina’s amazing work</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>ChemTable_gt <span class="ot">&lt;-</span> ChemTable <span class="sc">|&gt;</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="st">"Full Year Seawater Chemistry Summary"</span>,</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">subtitle =</span> <span class="st">"La Parguera, Puerto Rico (2025)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Site_ID =</span> <span class="st">"Reef Site"</span>, <span class="co"># what do I want each column to say </span></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Salinity =</span> <span class="st">"Salinity (PSU)"</span>,</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">Temperature =</span> <span class="st">"Temperature (°C)"</span>,</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">DO =</span> <span class="st">"DO (µmol/kg)"</span>,</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">pH =</span> <span class="st">"pH"</span>,</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">DIC =</span> <span class="st">"DIC (µmol/kg)"</span>,</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">TA =</span> <span class="st">"TA (µmol/kg)"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>   <span class="fu">data_color</span>(</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns =</span> Site_ID, <span class="co"># only put colors in the site id column </span></span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">"factor"</span>, </span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">palette =</span> pal, <span class="co"># the color palette I've been using throughout the whole project </span></span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">levels =</span> <span class="fu">names</span>(pal),</span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">autocolor_text =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">weight =</span> <span class="st">"bold"</span>), <span class="co"># make the columns text bold </span></span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">locations =</span> <span class="fu">cells_column_labels</span>()) <span class="sc">|&gt;</span> </span>
+<span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">opt_horizontal_padding</span>(<span class="at">scale =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="co"># making it more horizontal</span></span>
+<span id="cb43-23"><a href="#cb43-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
+<span id="cb43-24"><a href="#cb43-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">color =</span> <span class="st">"white"</span>), <span class="co"># text of the columns with the site id colors </span></span>
+<span id="cb43-25"><a href="#cb43-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">locations =</span> <span class="fu">cells_body</span>(<span class="at">columns =</span> Site_ID))</span>
+<span id="cb43-26"><a href="#cb43-26" aria-hidden="true" tabindex="-1"></a>ChemTable_gt</span>
+<span id="cb43-27"><a href="#cb43-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Sources: </span></span>
+<span id="cb43-28"><a href="#cb43-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Super helpful websites: </span></span>
+<span id="cb43-29"><a href="#cb43-29" aria-hidden="true" tabindex="-1"></a><span class="co"># https://r-graph-gallery.com/package/gt.html</span></span>
+<span id="cb43-30"><a href="#cb43-30" aria-hidden="true" tabindex="-1"></a><span class="co"># https://gt.rstudio.com/reference/cols_label.html</span></span>
+<span id="cb43-31"><a href="#cb43-31" aria-hidden="true" tabindex="-1"></a><span class="co"># https://gt.rstudio.com/reference/data_color.html</span></span>
+<span id="cb43-32"><a href="#cb43-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-33"><a href="#cb43-33" aria-hidden="true" tabindex="-1"></a><span class="fu">gtsave</span>(</span>
+<span id="cb43-34"><a href="#cb43-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> ChemTable_gt,</span>
+<span id="cb43-35"><a href="#cb43-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">filename =</span> <span class="fu">here</span>(<span class="st">"Outputs"</span>, <span class="st">"Table1.png"</span>),</span>
+<span id="cb43-36"><a href="#cb43-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">zoom =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>file:////var/folders/6d/fklqh3px5yq2m2cy_yjmpqlh0000gn/T//Rtmpc3s3Zf/filee74539f35ab4.html screenshot completed</code></pre>
+</div>
+<div id="tbl-water-quality" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-water-quality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Mean ± standard deviation of seawater temperature, salinity, dissolved oxygen (DO), pH, dissolved inorganic carbon (DIC), and total alkalinity (TA) measured across five coral reef monitoring sites in La Parguera, Puerto Rico, throughout 2025.
+</figcaption>
+<div aria-describedby="tbl-water-quality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="rtalxlesod" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#rtalxlesod table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
+#rtalxlesod thead, #rtalxlesod tbody, #rtalxlesod tfoot, #rtalxlesod tr, #rtalxlesod td, #rtalxlesod th {
+  border-style: none;
+}
+
+#rtalxlesod p {
+  margin: 0;
+  padding: 0;
+}
+
+#rtalxlesod .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#rtalxlesod .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#rtalxlesod .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#rtalxlesod .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#rtalxlesod .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#rtalxlesod .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rtalxlesod .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#rtalxlesod .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 10px;
+  padding-right: 10px;
+  overflow-x: hidden;
+}
+
+#rtalxlesod .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#rtalxlesod .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#rtalxlesod .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#rtalxlesod .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#rtalxlesod .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#rtalxlesod .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#rtalxlesod .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#rtalxlesod .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#rtalxlesod .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#rtalxlesod .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#rtalxlesod .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#rtalxlesod .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 10px;
+  padding-right: 10px;
+  vertical-align: top;
+}
+
+#rtalxlesod .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#rtalxlesod .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#rtalxlesod .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#rtalxlesod .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#rtalxlesod .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#rtalxlesod .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rtalxlesod .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#rtalxlesod .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#rtalxlesod .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rtalxlesod .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#rtalxlesod .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rtalxlesod .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#rtalxlesod .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#rtalxlesod .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#rtalxlesod .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#rtalxlesod .gt_left {
+  text-align: left;
+}
+
+#rtalxlesod .gt_center {
+  text-align: center;
+}
+
+#rtalxlesod .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#rtalxlesod .gt_font_normal {
+  font-weight: normal;
+}
+
+#rtalxlesod .gt_font_bold {
+  font-weight: bold;
+}
+
+#rtalxlesod .gt_font_italic {
+  font-style: italic;
+}
+
+#rtalxlesod .gt_super {
+  font-size: 65%;
+}
+
+#rtalxlesod .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#rtalxlesod .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#rtalxlesod .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#rtalxlesod .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#rtalxlesod .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#rtalxlesod .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#rtalxlesod .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#rtalxlesod .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#rtalxlesod div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="7" class="gt_heading gt_title gt_font_normal">Full Year Seawater Chemistry Summary</td>
+</tr>
+<tr class="gt_heading even">
+<td colspan="7" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">La Parguera, Puerto Rico (2025)</td>
+</tr>
+<tr class="gt_col_headings header">
+<th id="Site_ID" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">Reef Site</th>
+<th id="Salinity" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">Salinity (PSU)</th>
+<th id="Temperature" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">Temperature (°C)</th>
+<th id="DO" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">DO (µmol/kg)</th>
+<th id="pH" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">pH</th>
+<th id="DIC" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">DIC (µmol/kg)</th>
+<th id="TA" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">TA (µmol/kg)</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #9E0142; color: #FFFFFF">Atravesado</td>
+<td class="gt_row gt_left" headers="Salinity">35.29 ± 1.16</td>
+<td class="gt_row gt_left" headers="Temperature">28.47 ± 0.92</td>
+<td class="gt_row gt_left" headers="DO">173.48 ± 12.05</td>
+<td class="gt_row gt_left" headers="pH">8.2 ± 0.11</td>
+<td class="gt_row gt_left" headers="DIC">2010.26 ± 33.85</td>
+<td class="gt_row gt_left" headers="TA">2333.57 ± 84.55</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #4D9221; color: #FFFFFF">Collado</td>
+<td class="gt_row gt_left" headers="Salinity">35.1 ± 1.26</td>
+<td class="gt_row gt_left" headers="Temperature">28.71 ± 0.83</td>
+<td class="gt_row gt_left" headers="DO">173.11 ± 30.18</td>
+<td class="gt_row gt_left" headers="pH">8.17 ± 0.13</td>
+<td class="gt_row gt_left" headers="DIC">2028.03 ± 50.91</td>
+<td class="gt_row gt_left" headers="TA">2338.9 ± 77.47</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #C51B7D; color: #FFFFFF">El Palo</td>
+<td class="gt_row gt_left" headers="Salinity">35.31 ± 1.09</td>
+<td class="gt_row gt_left" headers="Temperature">28.49 ± 0.92</td>
+<td class="gt_row gt_left" headers="DO">172.68 ± 12.17</td>
+<td class="gt_row gt_left" headers="pH">8.19 ± 0.08</td>
+<td class="gt_row gt_left" headers="DIC">2013.88 ± 35.42</td>
+<td class="gt_row gt_left" headers="TA">2332.8 ± 82.9</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #DE77AE; color: #FFFFFF">Laurel</td>
+<td class="gt_row gt_left" headers="Salinity">35.34 ± 1.13</td>
+<td class="gt_row gt_left" headers="Temperature">28.39 ± 0.87</td>
+<td class="gt_row gt_left" headers="DO">184.87 ± 8.38</td>
+<td class="gt_row gt_left" headers="pH">8.26 ± 0.16</td>
+<td class="gt_row gt_left" headers="DIC">1999.84 ± 35.33</td>
+<td class="gt_row gt_left" headers="TA">2369.99 ± 140.68</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #F1B6DA; color: #FFFFFF">San Cristobal</td>
+<td class="gt_row gt_left" headers="Salinity">35.4 ± 1.17</td>
+<td class="gt_row gt_left" headers="Temperature">28.58 ± 0.84</td>
+<td class="gt_row gt_left" headers="DO">183.68 ± 11.41</td>
+<td class="gt_row gt_left" headers="pH">8.24 ± 0.13</td>
+<td class="gt_row gt_left" headers="DIC">2007.47 ± 34.93</td>
+<td class="gt_row gt_left" headers="TA">2361.97 ± 100.73</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-water-quality" class="quarto-xref">Table&nbsp;1</a> summarizes the mean and standard deviation of water-quality parameters across the five reef sites throughout 2025.</p>
+</section>
+<section id="summary-stats-sargassum-event" class="level3" data-number="0.22">
+<h3 data-number="0.22" class="anchored" data-anchor-id="summary-stats-sargassum-event"><span class="header-section-number">0.22</span> Summary Stats: Sargassum Event</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Carolina’s amazing work</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Separate data by before or after Sargassum </span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>UlvaFieldData <span class="ot">&lt;-</span> UlvaFieldData <span class="sc">|&gt;</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Sargassum_Period =</span> <span class="fu">if_else</span>(</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>      Date_Fixed <span class="sc">&lt;</span> <span class="fu">as.Date</span>(<span class="st">"2025-10-01"</span>), <span class="co"># greater/before than </span></span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Before"</span>, <span class="co"># Name the column "Before" - everything before Oct </span></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"During"</span> )) <span class="co"># Name the column "After" - Samples collected from Oct–Dec</span></span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Summary Stats </span></span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>ChemTable_Sargassum <span class="ot">&lt;-</span> UlvaFieldData <span class="sc">|&gt;</span></span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Site_ID, Sargassum_Period) <span class="sc">|&gt;</span></span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">Salinity =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(Salinity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(Salinity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>),</span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">Temperature =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(Temperature_Field, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(Temperature_Field, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>),</span>
+<span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">DO =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(DO_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(DO_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>),</span>
+<span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">pH =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(pH_calculated, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(pH_calculated, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>),</span>
+<span id="cb45-17"><a href="#cb45-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">DIC =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(DIC_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(DIC_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>),</span>
+<span id="cb45-18"><a href="#cb45-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">TA =</span> <span class="fu">paste</span>(<span class="fu">round</span>(<span class="fu">mean</span>(TA_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="fu">round</span>(<span class="fu">sd</span>(TA_umol_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>), <span class="at">sep =</span> <span class="st">' ± '</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by Site_ID and Sargassum_Period.
+ℹ Output is grouped by Site_ID.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(Site_ID, Sargassum_Period))` for per-operation
+  grouping (`?dplyr::dplyr_by`) instead.</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show Carolina’s amazing work</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>ChemTable_Sargassum</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 8
+# Groups:   Site_ID [5]
+   Site_ID       Sargassum_Period Salinity   Temperature DO    pH    DIC   TA   
+   &lt;chr&gt;         &lt;chr&gt;            &lt;chr&gt;      &lt;chr&gt;       &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;
+ 1 Atravesado    Before           36 ± 0.61  28.26 ± 0.8 176.… 8.24… 2027… 2387…
+ 2 Atravesado    During           34.06 ± 0… 28.83 ± 1.… 168.… 8.11… 1980… 2239…
+ 3 Collado       Before           35.9 ± 0.… 28.59 ± 0.… 182.… 8.22… 2034… 2386…
+ 4 Collado       During           33.81 ± 0… 28.9 ± 1.02 157.… 8.08… 2017… 2262…
+ 5 El Palo       Before           35.87 ± 0… 28.31 ± 0.… 173.… 8.23… 2037… 2387…
+ 6 El Palo       During           34.19 ± 0… 28.87 ± 1.… 171.… 8.12… 1972… 2236…
+ 7 Laurel        Before           36.01 ± 0… 28.14 ± 0.8 185.… 8.32… 2022… 2442…
+ 8 Laurel        During           34.16 ± 0… 28.83 ± 0.… 183.… 8.16… 1960… 2242…
+ 9 San Cristobal Before           36.03 ± 0… 28.3 ± 0.75 184 … 8.28… 2024… 2413…
+10 San Cristobal During           33.93 ± 0… 29.23 ± 0.… 182.… 8.13… 1968… 2240…</code></pre>
+</div>
+</div>
+</section>
+<section id="table-2-sargassum-event-at-collado" class="level3" data-number="0.23">
+<h3 data-number="0.23" class="anchored" data-anchor-id="table-2-sargassum-event-at-collado"><span class="header-section-number">0.23</span> Table 2: Sargassum Event at Collado</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Carolina’s amazing work</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>SargassumTable_gt <span class="ot">&lt;-</span> ChemTable_Sargassum <span class="sc">|&gt;</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span> () <span class="sc">|&gt;</span> </span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="st">"Seawater Chemistry Before and During Sargassum Presence Summary"</span>,</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">subtitle =</span> <span class="st">"La Parguera, Puerto Rico (2025)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Site_ID =</span> <span class="st">"Reef Site"</span>, </span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">Sargassum_Period =</span> <span class="st">"Sampling Period"</span>,</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Salinity =</span> <span class="st">"Salinity (PSU)"</span>,</span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">Temperature =</span> <span class="st">"Temperature (°C)"</span>,</span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">DO =</span> <span class="st">"DO (µmol/kg)"</span>,</span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">pH =</span> <span class="st">"pH"</span>,</span>
+<span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">DIC =</span> <span class="st">"DIC (µmol/kg)"</span>,</span>
+<span id="cb49-14"><a href="#cb49-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">TA =</span> <span class="st">"TA (µmol/kg)"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb49-15"><a href="#cb49-15" aria-hidden="true" tabindex="-1"></a>   <span class="fu">data_color</span>(</span>
+<span id="cb49-16"><a href="#cb49-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns =</span> Site_ID, <span class="co"># only put colors in the site id column </span></span>
+<span id="cb49-17"><a href="#cb49-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">"factor"</span>, </span>
+<span id="cb49-18"><a href="#cb49-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">palette =</span> pal, <span class="co"># the color palette I've been using throughout the whole project </span></span>
+<span id="cb49-19"><a href="#cb49-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">levels =</span> <span class="fu">names</span>(pal),</span>
+<span id="cb49-20"><a href="#cb49-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">autocolor_text =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span>  </span>
+<span id="cb49-21"><a href="#cb49-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
+<span id="cb49-22"><a href="#cb49-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">weight =</span> <span class="st">"bold"</span>), <span class="co"># make the columns text bold </span></span>
+<span id="cb49-23"><a href="#cb49-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">locations =</span> <span class="fu">cells_column_labels</span>()) <span class="sc">|&gt;</span> </span>
+<span id="cb49-24"><a href="#cb49-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">opt_horizontal_padding</span>(<span class="at">scale =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="co"># making it more horizontal</span></span>
+<span id="cb49-25"><a href="#cb49-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
+<span id="cb49-26"><a href="#cb49-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">color =</span> <span class="st">"white"</span>), <span class="co"># text of the columns with the site id colors </span></span>
+<span id="cb49-27"><a href="#cb49-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">locations =</span> <span class="fu">cells_body</span>(<span class="at">columns =</span> Site_ID))</span>
+<span id="cb49-28"><a href="#cb49-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-29"><a href="#cb49-29" aria-hidden="true" tabindex="-1"></a>SargassumTable_gt</span>
+<span id="cb49-30"><a href="#cb49-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Source: https://stackoverflow.com/questions/73770909/how-to-data-color-a-specific-cell-with-gt-package-in-r</span></span>
+<span id="cb49-31"><a href="#cb49-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-32"><a href="#cb49-32" aria-hidden="true" tabindex="-1"></a><span class="fu">gtsave</span>(</span>
+<span id="cb49-33"><a href="#cb49-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> SargassumTable_gt,</span>
+<span id="cb49-34"><a href="#cb49-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">filename =</span> <span class="fu">here</span>(<span class="st">"Outputs"</span>, <span class="st">"Table2.png"</span>),</span>
+<span id="cb49-35"><a href="#cb49-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">zoom =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>file:////var/folders/6d/fklqh3px5yq2m2cy_yjmpqlh0000gn/T//Rtmpc3s3Zf/filee74539179836.html screenshot completed</code></pre>
+</div>
+<div id="tbl-sargassum" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sargassum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Mean ± standard deviation of seawater temperature, salinity, dissolved oxygen (DO), pH, dissolved inorganic carbon (DIC), and total alkalinity (TA) measured across five coral reef monitoring sites in La Parguera, Puerto Rico, before (January–September 2025) and during (October–December 2025) the period of <em>Sargassum</em> presence at Collado.
+</figcaption>
+<div aria-describedby="tbl-sargassum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="ambdlhvjti" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ambdlhvjti table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ambdlhvjti thead, #ambdlhvjti tbody, #ambdlhvjti tfoot, #ambdlhvjti tr, #ambdlhvjti td, #ambdlhvjti th {
+  border-style: none;
+}
+
+#ambdlhvjti p {
+  margin: 0;
+  padding: 0;
+}
+
+#ambdlhvjti .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ambdlhvjti .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ambdlhvjti .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ambdlhvjti .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ambdlhvjti .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ambdlhvjti .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ambdlhvjti .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ambdlhvjti .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 10px;
+  padding-right: 10px;
+  overflow-x: hidden;
+}
+
+#ambdlhvjti .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ambdlhvjti .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ambdlhvjti .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ambdlhvjti .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ambdlhvjti .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ambdlhvjti .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ambdlhvjti .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ambdlhvjti .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ambdlhvjti .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ambdlhvjti .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ambdlhvjti .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#ambdlhvjti .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 10px;
+  padding-right: 10px;
+  vertical-align: top;
+}
+
+#ambdlhvjti .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ambdlhvjti .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ambdlhvjti .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#ambdlhvjti .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ambdlhvjti .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ambdlhvjti .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ambdlhvjti .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#ambdlhvjti .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ambdlhvjti .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ambdlhvjti .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ambdlhvjti .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ambdlhvjti .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ambdlhvjti .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#ambdlhvjti .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ambdlhvjti .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#ambdlhvjti .gt_left {
+  text-align: left;
+}
+
+#ambdlhvjti .gt_center {
+  text-align: center;
+}
+
+#ambdlhvjti .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ambdlhvjti .gt_font_normal {
+  font-weight: normal;
+}
+
+#ambdlhvjti .gt_font_bold {
+  font-weight: bold;
+}
+
+#ambdlhvjti .gt_font_italic {
+  font-style: italic;
+}
+
+#ambdlhvjti .gt_super {
+  font-size: 65%;
+}
+
+#ambdlhvjti .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ambdlhvjti .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ambdlhvjti .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ambdlhvjti .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ambdlhvjti .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ambdlhvjti .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ambdlhvjti .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ambdlhvjti .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ambdlhvjti div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="8" class="gt_heading gt_title gt_font_normal">Seawater Chemistry Before and During Sargassum Presence Summary</td>
+</tr>
+<tr class="gt_heading even">
+<td colspan="8" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">La Parguera, Puerto Rico (2025)</td>
+</tr>
+<tr class="gt_col_headings header">
+<th id="Site_ID" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">Reef Site</th>
+<th id="Sargassum_Period" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">Sampling Period</th>
+<th id="Salinity" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">Salinity (PSU)</th>
+<th id="Temperature" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">Temperature (°C)</th>
+<th id="DO" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">DO (µmol/kg)</th>
+<th id="pH" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">pH</th>
+<th id="DIC" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">DIC (µmol/kg)</th>
+<th id="TA" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="font-weight: bold" scope="col">TA (µmol/kg)</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #9E0142; color: #FFFFFF">Atravesado</td>
+<td class="gt_row gt_left" headers="Sargassum_Period">Before</td>
+<td class="gt_row gt_left" headers="Salinity">36 ± 0.61</td>
+<td class="gt_row gt_left" headers="Temperature">28.26 ± 0.8</td>
+<td class="gt_row gt_left" headers="DO">176.19 ± 12.49</td>
+<td class="gt_row gt_left" headers="pH">8.24 ± 0.11</td>
+<td class="gt_row gt_left" headers="DIC">2027.54 ± 28.93</td>
+<td class="gt_row gt_left" headers="TA">2387.26 ± 51.21</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #9E0142; color: #FFFFFF">Atravesado</td>
+<td class="gt_row gt_left" headers="Sargassum_Period">During</td>
+<td class="gt_row gt_left" headers="Salinity">34.06 ± 0.74</td>
+<td class="gt_row gt_left" headers="Temperature">28.83 ± 1.14</td>
+<td class="gt_row gt_left" headers="DO">168.76 ± 11.17</td>
+<td class="gt_row gt_left" headers="pH">8.11 ± 0.03</td>
+<td class="gt_row gt_left" headers="DIC">1980.02 ± 15.14</td>
+<td class="gt_row gt_left" headers="TA">2239.61 ± 9.29</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #4D9221; color: #FFFFFF">Collado</td>
+<td class="gt_row gt_left" headers="Sargassum_Period">Before</td>
+<td class="gt_row gt_left" headers="Salinity">35.9 ± 0.66</td>
+<td class="gt_row gt_left" headers="Temperature">28.59 ± 0.75</td>
+<td class="gt_row gt_left" headers="DO">182.91 ± 27.73</td>
+<td class="gt_row gt_left" headers="pH">8.22 ± 0.13</td>
+<td class="gt_row gt_left" headers="DIC">2034.86 ± 44.81</td>
+<td class="gt_row gt_left" headers="TA">2386.44 ± 54.55</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #4D9221; color: #FFFFFF">Collado</td>
+<td class="gt_row gt_left" headers="Sargassum_Period">During</td>
+<td class="gt_row gt_left" headers="Salinity">33.81 ± 0.82</td>
+<td class="gt_row gt_left" headers="Temperature">28.9 ± 1.02</td>
+<td class="gt_row gt_left" headers="DO">157.43 ± 29.81</td>
+<td class="gt_row gt_left" headers="pH">8.08 ± 0.08</td>
+<td class="gt_row gt_left" headers="DIC">2017.11 ± 63.4</td>
+<td class="gt_row gt_left" headers="TA">2262.83 ± 32.32</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #C51B7D; color: #FFFFFF">El Palo</td>
+<td class="gt_row gt_left" headers="Sargassum_Period">Before</td>
+<td class="gt_row gt_left" headers="Salinity">35.87 ± 0.72</td>
+<td class="gt_row gt_left" headers="Temperature">28.31 ± 0.87</td>
+<td class="gt_row gt_left" headers="DO">173.09 ± 10.34</td>
+<td class="gt_row gt_left" headers="pH">8.23 ± 0.07</td>
+<td class="gt_row gt_left" headers="DIC">2037.63 ± 12.64</td>
+<td class="gt_row gt_left" headers="TA">2387.85 ± 41.02</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #C51B7D; color: #FFFFFF">El Palo</td>
+<td class="gt_row gt_left" headers="Sargassum_Period">During</td>
+<td class="gt_row gt_left" headers="Salinity">34.19 ± 0.75</td>
+<td class="gt_row gt_left" headers="Temperature">28.87 ± 1.03</td>
+<td class="gt_row gt_left" headers="DO">171.87 ± 17.11</td>
+<td class="gt_row gt_left" headers="pH">8.12 ± 0.03</td>
+<td class="gt_row gt_left" headers="DIC">1972.33 ± 15.59</td>
+<td class="gt_row gt_left" headers="TA">2236.47 ± 10.01</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #DE77AE; color: #FFFFFF">Laurel</td>
+<td class="gt_row gt_left" headers="Sargassum_Period">Before</td>
+<td class="gt_row gt_left" headers="Salinity">36.01 ± 0.65</td>
+<td class="gt_row gt_left" headers="Temperature">28.14 ± 0.8</td>
+<td class="gt_row gt_left" headers="DO">185.91 ± 5.09</td>
+<td class="gt_row gt_left" headers="pH">8.32 ± 0.17</td>
+<td class="gt_row gt_left" headers="DIC">2022.54 ± 19</td>
+<td class="gt_row gt_left" headers="TA">2442.86 ± 126.04</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #DE77AE; color: #FFFFFF">Laurel</td>
+<td class="gt_row gt_left" headers="Sargassum_Period">During</td>
+<td class="gt_row gt_left" headers="Salinity">34.16 ± 0.71</td>
+<td class="gt_row gt_left" headers="Temperature">28.83 ± 0.93</td>
+<td class="gt_row gt_left" headers="DO">183.04 ± 13.25</td>
+<td class="gt_row gt_left" headers="pH">8.16 ± 0.02</td>
+<td class="gt_row gt_left" headers="DIC">1960.12 ± 11.54</td>
+<td class="gt_row gt_left" headers="TA">2242.49 ± 11.61</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #F1B6DA; color: #FFFFFF">San Cristobal</td>
+<td class="gt_row gt_left" headers="Sargassum_Period">Before</td>
+<td class="gt_row gt_left" headers="Salinity">36.03 ± 0.61</td>
+<td class="gt_row gt_left" headers="Temperature">28.3 ± 0.75</td>
+<td class="gt_row gt_left" headers="DO">184 ± 12.39</td>
+<td class="gt_row gt_left" headers="pH">8.28 ± 0.13</td>
+<td class="gt_row gt_left" headers="DIC">2024.22 ± 26.94</td>
+<td class="gt_row gt_left" headers="TA">2413.91 ± 68.41</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Site_ID" style="background-color: #F1B6DA; color: #FFFFFF">San Cristobal</td>
+<td class="gt_row gt_left" headers="Sargassum_Period">During</td>
+<td class="gt_row gt_left" headers="Salinity">33.93 ± 0.65</td>
+<td class="gt_row gt_left" headers="Temperature">29.23 ± 0.73</td>
+<td class="gt_row gt_left" headers="DO">182.92 ± 11.15</td>
+<td class="gt_row gt_left" headers="pH">8.13 ± 0.02</td>
+<td class="gt_row gt_left" headers="DIC">1968.36 ± 5.91</td>
+<td class="gt_row gt_left" headers="TA">2240.78 ± 12.19</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-sargassum" class="quarto-xref">Table&nbsp;2</a> compares seawater chemistry before and during <em>Sargassum</em> event at Collado, showing changes in water-quality parameters, with noticeable decreases in dissolved oxygen and pH at Collado.</p>
+</section>
 </div>
 </div>
 </div>

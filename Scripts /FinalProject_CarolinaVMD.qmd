@@ -50,7 +50,7 @@ library(patchwork)
 
 ### Load Data 
 ```{r}
-UlvaFieldData <- read_csv(here("Data","Base de datos_cphr.csv"),
+UlvaFieldData <- read_csv(here("Data", "Raw", "Base de datos_cphr.csv"),
                           locale = locale(encoding = "Latin1")) |> # Ask Mica about this 
   mutate(DateTime = mdy_hm(paste(Date, Time)),
          Date_Fixed = mdy(Date)) |> 
@@ -74,6 +74,16 @@ Wayback <- create_provider(
   url = "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/25285/{z}/{y}/{x}.jpg",
  citation = "Esri World Imagery Wayback (2025-05-29)"
 )
+
+# Sources: 
+## This is where I got the link! 
+# https://www.arcgis.com/home/item.html?id=43de8c81a70545798e34d8d4579010d0#overview
+
+# Other Sources 
+# https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/mapping/use-world-imagery-wayback
+# https://cran.r-project.org/web/packages/maptiles/refman/maptiles.html
+# https://github.com/Esri/wayback-core
+
 ```
 
 ### Reef Map: Define Area of Interest
@@ -170,6 +180,9 @@ PRMap <- ggplot() +
 PRMap
 
 # PR te amooooo <3 
+
+# Source: 
+# https://stackoverflow.com/questions/68260283/how-to-draw-rectangle-around-map-area-in-r
 
 ## Fixing Map of Puerto Rico even more 
 
@@ -331,6 +344,13 @@ UlvaFieldData <- UlvaFieldData |>
 # https://cran.r-project.org/web/packages/seacarb/seacarb.pdf
 ```
 
+### Create a CSV with Processed Data 
+```{r}
+write_csv(
+  UlvaFieldData,
+  here("Data", "Processed","UlvaFieldData_Processed.csv"))
+```
+
 ### Plot: Writing Function
 ```{r}
 # Step 1: Highlighting Sargassum in Collado 
@@ -339,8 +359,7 @@ sargassum_periods <- data.frame(
   xmax = as.Date("2025-12-31"),
   ymin = -Inf,
   ymax = Inf, 
-  fill = c("#969696")
-)
+  fill = c("#969696"))
 
 # Step 2: Write Function
 WaterQualityPlot<- function(data = UlvaFieldData, x, y) {
@@ -444,3 +463,143 @@ ggsave(here("Outputs", "Figure2_ChemTimeSeries.png"),
 @fig-chem-time-series shows how seawater chemistry varied across the five reef sites throughout 2025. Collado stood out with larger fluctuations in dissolved oxygen, pH, and DIC compared to the other sites, especially during the second half of the year. Overall, these results highlight both spatial and temporal variability in seawater chemistry across La Parguera.
 
 ## Summary Statistics 
+To compare seawater chemistry across the five reef sites, I calculated the mean and standard deviation of each water-quality parameter using measurements collected throughout 2025. These summary statistics help identify differences in seawater chemistry between sampling sites.
+
+### Load Libraries 
+```{r}
+library(gt)
+```
+
+The gt package can be used to create tables. 
+
+### Summary Stats: Full Year (2025)
+```{r}
+ChemTable <- UlvaFieldData |>
+  group_by(Site_ID) |>
+  summarise(
+    Salinity = paste(round(mean(Salinity, na.rm = TRUE), 2), round(sd(Salinity, na.rm = TRUE), 2), sep = ' ± '),
+    Temperature = paste(round(mean(Temperature_Field, na.rm = TRUE), 2), round(sd(Temperature_Field, na.rm = TRUE), 2), sep = ' ± '),
+    DO = paste(round(mean(DO_umol_kg, na.rm = TRUE), 2), round(sd(DO_umol_kg, na.rm = TRUE), 2), sep = ' ± '),
+    pH = paste(round(mean(pH_calculated, na.rm = TRUE), 2), round(sd(pH_calculated, na.rm = TRUE), 2), sep = ' ± '),
+    DIC = paste(round(mean(DIC_umol_kg, na.rm = TRUE), 2), round(sd(DIC_umol_kg, na.rm = TRUE), 2), sep = ' ± '),
+    TA = paste(round(mean(TA_umol_kg, na.rm = TRUE), 2), round(sd(TA_umol_kg, na.rm = TRUE), 2), sep = ' ± '))
+ChemTable
+
+# I want to display the mean and SD of each water quality parameter in the same column. We can use "paste()" to combine both values with the plus/minus symbol and "round ()" to keep everything together. Found this source to teach me: https://stackoverflow.com/questions/68030366/how-to-get-mean-standard-deviation-into-a-single-column 
+```
+
+### Table 1: Full Year Seawater Chemistry Summary (2025)
+```{r}
+#| label: tbl-water-quality
+#| tbl-cap: "Mean ± standard deviation of seawater temperature, salinity, dissolved oxygen (DO), pH, dissolved inorganic carbon (DIC), and total alkalinity (TA) measured across five coral reef monitoring sites in La Parguera, Puerto Rico, throughout 2025."
+
+ChemTable_gt <- ChemTable |>
+  gt() |>
+  tab_header(title = "Full Year Seawater Chemistry Summary",
+             subtitle = "La Parguera, Puerto Rico (2025)") |>
+  cols_label(
+    Site_ID = "Reef Site", # what do I want each column to say 
+    Salinity = "Salinity (PSU)",
+    Temperature = "Temperature (°C)",
+    DO = "DO (µmol/kg)",
+    pH = "pH",
+    DIC = "DIC (µmol/kg)",
+    TA = "TA (µmol/kg)") |> 
+   data_color(
+    columns = Site_ID, # only put colors in the site id column 
+    method = "factor", 
+    palette = pal, # the color palette I've been using throughout the whole project 
+    levels = names(pal),
+    autocolor_text = FALSE) |> 
+  tab_style(
+    style = cell_text(weight = "bold"), # make the columns text bold 
+    locations = cells_column_labels()) |> 
+  opt_horizontal_padding(scale = 2) |> # making it more horizontal
+  tab_style(
+    style = cell_text(color = "white"), # text of the columns with the site id colors 
+    locations = cells_body(columns = Site_ID))
+ChemTable_gt
+
+# Sources: 
+# Super helpful websites: 
+# https://r-graph-gallery.com/package/gt.html
+# https://gt.rstudio.com/reference/cols_label.html
+# https://gt.rstudio.com/reference/data_color.html
+
+gtsave(
+  data = ChemTable_gt,
+  filename = here("Outputs", "Table1.png"),
+  zoom = 4)
+```
+
+@tbl-water-quality summarizes the mean and standard deviation of water-quality parameters across the five reef sites throughout 2025. 
+
+### Summary Stats: Sargassum Event 
+```{r}
+# Step 1: Separate data by before or after Sargassum 
+UlvaFieldData <- UlvaFieldData |>
+  mutate(
+    Sargassum_Period = if_else(
+      Date_Fixed < as.Date("2025-10-01"), # greater/before than 
+      "Before", # Name the column "Before" - everything before Oct 
+      "During" )) # Name the column "After" - Samples collected from Oct–Dec
+
+# Step 2: Summary Stats 
+ChemTable_Sargassum <- UlvaFieldData |>
+  group_by(Site_ID, Sargassum_Period) |>
+  summarise(
+    Salinity = paste(round(mean(Salinity, na.rm = TRUE), 2), round(sd(Salinity, na.rm = TRUE), 2), sep = ' ± '),
+    Temperature = paste(round(mean(Temperature_Field, na.rm = TRUE), 2), round(sd(Temperature_Field, na.rm = TRUE), 2), sep = ' ± '),
+    DO = paste(round(mean(DO_umol_kg, na.rm = TRUE), 2), round(sd(DO_umol_kg, na.rm = TRUE), 2), sep = ' ± '),
+    pH = paste(round(mean(pH_calculated, na.rm = TRUE), 2), round(sd(pH_calculated, na.rm = TRUE), 2), sep = ' ± '),
+    DIC = paste(round(mean(DIC_umol_kg, na.rm = TRUE), 2), round(sd(DIC_umol_kg, na.rm = TRUE), 2), sep = ' ± '),
+    TA = paste(round(mean(TA_umol_kg, na.rm = TRUE), 2), round(sd(TA_umol_kg, na.rm = TRUE), 2), sep = ' ± '))
+
+ChemTable_Sargassum
+```
+
+### Table 2: Sargassum Event at Collado 
+```{r}
+#| label: tbl-sargassum 
+#| tbl-cap: "Mean ± standard deviation of seawater temperature, salinity, dissolved oxygen (DO), pH, dissolved inorganic carbon (DIC), and total alkalinity (TA) measured across five coral reef monitoring sites in La Parguera, Puerto Rico, before (January–September 2025) and during (October–December 2025) the period of *Sargassum* presence at Collado. "
+
+
+SargassumTable_gt <- ChemTable_Sargassum |>
+  ungroup () |> 
+  gt() |>
+  tab_header(title = "Seawater Chemistry Before and During Sargassum Presence Summary",
+             subtitle = "La Parguera, Puerto Rico (2025)") |>
+  cols_label(
+    Site_ID = "Reef Site", 
+    Sargassum_Period = "Sampling Period",
+    Salinity = "Salinity (PSU)",
+    Temperature = "Temperature (°C)",
+    DO = "DO (µmol/kg)",
+    pH = "pH",
+    DIC = "DIC (µmol/kg)",
+    TA = "TA (µmol/kg)") |> 
+   data_color(
+    columns = Site_ID, # only put colors in the site id column 
+    method = "factor", 
+    palette = pal, # the color palette I've been using throughout the whole project 
+    levels = names(pal),
+    autocolor_text = FALSE) |>  
+  tab_style(
+    style = cell_text(weight = "bold"), # make the columns text bold 
+    locations = cells_column_labels()) |> 
+  opt_horizontal_padding(scale = 2) |> # making it more horizontal
+  tab_style(
+    style = cell_text(color = "white"), # text of the columns with the site id colors 
+    locations = cells_body(columns = Site_ID))
+
+SargassumTable_gt
+
+# Source: https://stackoverflow.com/questions/73770909/how-to-data-color-a-specific-cell-with-gt-package-in-r
+
+gtsave(
+  data = SargassumTable_gt,
+  filename = here("Outputs", "Table2.png"),
+  zoom = 4)
+```
+
+@tbl-sargassum compares seawater chemistry before and during *Sargassum* event at Collado, showing changes in water-quality parameters, with noticeable decreases in dissolved oxygen and pH at Collado.
