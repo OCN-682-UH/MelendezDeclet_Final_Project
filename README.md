@@ -34,7 +34,7 @@ The following outputs were created:
 - **Table 1:** Full-year water-quality summary statistics.
 - **Table 2:** Water-quality comparison before and during *Sargassum* presence at Collado.
 - **Processed Dataset:** `Data/Processed/UlvaFieldData_Processed.csv`
-- **Final Quarto Report:** Put link here.
+- **Final Quarto Report:** [Link here](https://01a25589-cb1d-07df-1f25-0183517956bb.share.connect.posit.cloud).
 
 
 
