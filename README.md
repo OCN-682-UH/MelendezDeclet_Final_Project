@@ -23,7 +23,7 @@ This repository contains the data, R code, and Quarto document used for this pro
 
 This project was created using R, RStudio, and Quarto.
 
-**Required R packages:** `tidyverse`, `here`, `lubridate`, `respR`, `seacarb`, `patchwork`, `gt`, `sf`, `terra`, `maptiles`, `tidyterra`, and `ggspatial`.
+**Required R packages:** `tidyverse`, `here`, `respR`, `seacarb`, `patchwork`, `gt`, `sf`, `maptiles`, `tidyterra`, and `ggspatial`.
 
 ## Final Outputs
 
