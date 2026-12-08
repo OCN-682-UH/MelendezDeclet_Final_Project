@@ -39,7 +39,6 @@ Wayback <- create_provider(
  citation = "Esri World Imagery Wayback (2025-05-29)"
 )
 
-# include scale bar & north error 
 
 ###### Define Area of Interest ##### 
 # Step 1: convert your data frame to an sf object
@@ -92,7 +91,7 @@ ChemMap <- ggplot () +
   annotation_north_arrow(location = "tl") + # north arrow
   annotation_scale(           # scale bar
     location = "bl",          # bl = bottom-left
-    bar_cols = c("yellow", "white")) + # colors for the scale bar 
+    bar_cols = c("#252525", "white")) + # colors for the scale bar, the dark greyish is from colourbrewer 
   scale_color_manual(values = pal_outline) +
   coord_sf(crs = 4326) +
   theme_minimal() +
@@ -126,7 +125,7 @@ Map_satellite_PR <- get_tiles(
 ## Testing Puerto Rico Map
 PRMap <- ggplot() +
   geom_spatraster_rgb(data = Map_satellite_PR) +
-  geom_rect(aes(xmin = -67.100, xmax = -67.060, ymin = 17.924, ymax = 17.967),color = "red", fill = NA) +
+  geom_rect(aes(xmin = -67.100, xmax = -67.060, ymin = 17.924, ymax = 17.967),color = "red", fill = NA) + # adding a box around the La Parguera area, got these coordinates from google 
   coord_sf(crs = 4326) +
   theme_minimal()
 
@@ -142,14 +141,13 @@ PRMap_inset <- PRMap +
     plot.background = element_rect(fill = "transparent", color = NA),
     panel.background = element_rect(fill = "transparent", color = NA),
     panel.border = element_rect(color = "white", fill = NA, linewidth = 1))
-
 PRMap_inset
 
 # Final Map 
 FinalMap <- ChemMap + 
   inset_element( # we can insert a plot using "inset_element()" in patchwork 
     PRMap_inset,
-    left = 0.63,
+    left = 0.63, # had to play around until I got the right area 
     bottom = 0.79,
     right = 0.94,
     top = 0.93
